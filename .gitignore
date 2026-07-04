@@ -1,0 +1,11 @@
+# Source snapshot — not part of the site
+Marta Szilagyi _ LinkedIn.html
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local verification artifacts
+cv-*.png
+.playwright-mcp/

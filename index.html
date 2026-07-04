@@ -1,0 +1,177 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marta Szilagyi — Digital Marketing</title>
+<meta name="description" content="Marta Szilagyi — digital marketer with 14+ years building campaigns that convert across PPC, social, SEO, email and web. Zurich, Switzerland.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Fonts: Clash Display (Fontshare), Inter + JetBrains Mono (Google Fonts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+<header class="topbar wrap">
+  <div class="mark" id="mark"></div>
+  <nav id="nav"></nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow" id="hero-eyebrow"></span>
+    <h1 id="hero-name"></h1>
+    <div class="hero-grid">
+      <div class="hero-lead">
+        <p class="tagline" id="hero-tagline"></p>
+        <p class="about" id="hero-about"></p>
+      </div>
+      <div class="portrait" id="portrait"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-grid">
+      <div class="section-label"><span class="n">01</span><h2>Selected<br>Work</h2></div>
+      <div class="section-body" id="exp"></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-grid">
+      <div class="section-label"><span class="n">02</span><h2>Capabilities</h2></div>
+      <div class="section-body" id="skills"></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-grid">
+      <div class="section-label"><span class="n">03</span><h2>Education</h2></div>
+      <div class="section-body" id="edu"></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-grid">
+      <div class="section-label"><span class="n">04</span><h2>Languages</h2></div>
+      <div class="section-body"><div class="langs" id="langs"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <div class="cta" id="footer-cta"></div>
+  <div class="meta" id="footer-meta"></div>
+  <div class="colophon">© <span id="year"></span> Marta Szilagyi · Built as a static site · <button class="print-btn" onclick="window.print()">Save as PDF</button></div>
+</footer>
+
+<script src="content.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const c = CV;
+
+  // ---- topbar ----
+  const first = c.name.split(" ")[0];
+  $("mark").innerHTML = `${esc(first)}<span class="dot">.</span>`;
+  $("nav").innerHTML = [
+    c.contact.email ? `<a href="mailto:${esc(c.contact.email)}">Email</a>` : "",
+    `<a href="${esc(c.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
+    `<a href="#work">Work</a>`,
+  ].join("");
+
+  // ---- hero ----
+  $("hero-eyebrow").textContent = c.eyebrow;
+  const words = c.name.toUpperCase().split(" ");
+  $("hero-name").innerHTML = words
+    .map((w, i) => `<span class="ln">${esc(w)}${i === words.length - 1 ? '<span class="dot">.</span>' : ""}</span>`)
+    .join("");
+  $("hero-tagline").innerHTML = `<span class="u">${esc(c.tagline)}</span>`;
+  $("hero-about").textContent = c.about;
+
+  const initials = c.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  $("portrait").innerHTML =
+    `<div class="monogram">${esc(initials)}</div>` +
+    (c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" onerror="this.remove()">` : "");
+
+  $("stats").innerHTML = c.stats
+    .map((s) => `<div class="stat"><div class="v">${esc(s.value)}</div><div class="l">${esc(s.label)}</div></div>`)
+    .join("");
+
+  // ---- experience ----
+  $("exp").innerHTML = c.experience
+    .map((j, i) => {
+      const num = String(i + 1).padStart(2, "0");
+      const bullets = j.bullets && j.bullets.length
+        ? `<ul>${j.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : "";
+      const meta = [j.type, j.dates, j.length, j.location].filter(Boolean)
+        .map(esc).join('<span class="sep">/</span>');
+      let award = "";
+      if (j.award) {
+        const t = esc(j.award.title);
+        const titleHtml = j.award.link
+          ? `<a href="${esc(j.award.link)}" target="_blank" rel="noopener">${t}</a>` : t;
+        award = `<div class="award"><div class="tag">Award</div>` +
+          `<div class="title">${titleHtml}</div>` +
+          `<div class="detail">${esc(j.award.detail)}</div></div>`;
+      }
+      return `<article class="job reveal"><div class="job-head">` +
+        `<div class="job-num">${num}</div><div class="job-main">` +
+        `<div class="job-role">${esc(j.role)} <span class="job-company">· ${esc(j.company)}</span></div>` +
+        `<div class="job-meta">${meta}</div>${bullets}${award}` +
+        `</div></div></article>`;
+    })
+    .join("");
+
+  // ---- skills (endorsement count nudges tag size) ----
+  const size = (n) => (1 + Math.min(n || 0, 6) * 0.07).toFixed(2) + "rem";
+  $("skills").innerHTML = c.skills
+    .map((g) => `<div class="skill-group reveal"><h3>${esc(g.group)}</h3><div class="tags">` +
+      g.items.map(([name, n]) => `<span class="tag" tabindex="0" style="font-size:${size(n)}">${esc(name)}</span>`).join("") +
+      `</div></div>`)
+    .join("");
+
+  // ---- education ----
+  $("edu").innerHTML = c.education
+    .map((e) => `<div class="edu-item reveal"><div class="school">${esc(e.school)}</div>` +
+      `<div class="degree">${esc(e.degree)}</div><div class="when">${esc(e.dates)}</div></div>`)
+    .join("");
+
+  // ---- languages ----
+  $("langs").innerHTML = c.languages
+    .map((l) => `<div class="lang reveal"><span class="name">${esc(l.name)}</span><span class="lvl">${esc(l.level)}</span></div>`)
+    .join("");
+
+  // ---- footer ----
+  $("footer-cta").innerHTML = c.contact.email
+    ? `<a href="mailto:${esc(c.contact.email)}">Let's work together</a>`
+    : `Let's work together`;
+  $("footer-meta").innerHTML = [
+    c.contact.email ? `<a href="mailto:${esc(c.contact.email)}">${esc(c.contact.email)}</a>` : "",
+    c.contact.phone ? esc(c.contact.phone) : "",
+    `<a href="${esc(c.contact.linkedin)}" target="_blank" rel="noopener">linkedin.com/in/${esc(c.contact.linkedin.split("/in/")[1] || "")}</a>`,
+    c.contact.location ? esc(c.contact.location) : "",
+  ].filter(Boolean).join("");
+
+  // anchor for the Work nav link
+  const workSection = document.querySelectorAll(".section")[0];
+  if (workSection) workSection.id = "work";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ---- scroll reveal ----
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    items.forEach((el) => io.observe(el));
+  }
+})();
+</script>
