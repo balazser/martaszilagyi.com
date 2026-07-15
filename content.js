@@ -47,7 +47,7 @@ const CV = {
   /* ---- PHOTO ---- */
   // Path to your headshot. If the file is missing, the page shows an
   // "MS" monogram instead — nothing breaks.
-  photo: "profile-photo-marta.jpeg",
+  photo: "profile-photo-marta.png",
 
   /* ---- EXPERIENCE ---- (most recent first) */
   // Each job: { company, role, type, dates, location, bullets:[...], award?:{...} }
