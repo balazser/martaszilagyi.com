@@ -15,3 +15,6 @@ applications/
 *.tracker.md
 # Per-job research + cover letters name the company — keep local, only the .js variant ships
 jobs/*.md
+
+# Private local application backlog board — never publish (names every company)
+_tracker.html
