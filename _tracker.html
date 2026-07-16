@@ -33,6 +33,13 @@
   .p-applied { background: #dcfce7; color: #166534; }
   .p-backlog { background: #f3f4f6; color: #6b7280; }
   .p-verify { background: #fef3c7; color: #92400e; }
+  .v-apply { background: #dcfce7; color: #166534; }
+  .v-maybe { background: #fef3c7; color: #92400e; }
+  .v-skip { background: #f3f4f6; color: #6b7280; }
+  .v-verify { background: #fee2e2; color: #991b1b; }
+  .rank { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin-top: 10px;
+          padding: 8px 10px; background: rgba(127,127,127,.07); border-radius: 8px; }
+  .rank b { font-weight: 700; }
   .gap { font-size: 12px; color: #b91c1c; margin-top: 8px; }
   @media (prefers-color-scheme: dark) { .gap { color: #f87171; } }
   code { background: rgba(127,127,127,.15); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
@@ -40,58 +47,72 @@
 </head>
 <body>
 <h1>Marti — application backlog</h1>
-<p class="sub">Private tracking board. Not deployed, gitignored. Edit this file to update status.</p>
+<p class="sub">Private ranking board. In the repo but not deployed. Sorted by match within each group. Ranking values (match / English prob / salary CHF / remote / German / interview) are estimates — edit this file to refine.</p>
 <div class="warn">⚠ Local only. Never commit — it maps every hash to a company and lists the gaps.</div>
 
 <div id="board"></div>
 
 <script>
+// Ranking fields are ESTIMATES (Balazs's judgment): match /10, eng = English-only
+// probability, salary in CHF/yr, remote, german requirement, interview = chance of
+// getting one, verdict = Apply / Maybe / Skip / Verify. Refine as you learn more.
 const APPS = [
   { hash: "77d1a28c", co: "EF (Education First)", role: "Digital Marketing Manager", loc: "Zürich",
     lang: "English required; German not needed", seniority: "3+ yrs", status: "built",
     job: "https://ch.indeed.com/viewjob?jk=6ddcc157bc838547",
+    match: 8, eng: "High", salary: "90–110k", remote: "Office (5d)", german: "No", interview: "High", verdict: "Apply",
     gap: "5 days/week in office. SFMC only 'preferred' (not claimed)." },
   { hash: "9849ff8d", co: "World Economic Forum", role: "Digital Marketing Specialist", loc: "Geneva",
     lang: "English required; German/French not needed", seniority: "5+ yrs", status: "built",
     job: "https://untalent.org/jobs/digital-marketing-specialist-2",
+    match: 6, eng: "High", salary: "95–120k", remote: "Hybrid", german: "No", interview: "Med", verdict: "Apply",
     gap: "Requires hands-on Salesforce Marketing Cloud — she lacks it. Framed as transferable email automation." },
   { hash: "a52de209", co: "EFG Bank AG", role: "Head of Advertising, Media & Strategic Marketing", loc: "Zürich",
     lang: "English essential; German welcomed", seniority: "7+ yrs", status: "built",
     job: "https://www.jobs.ch/en/vacancies/detail/d22375d5-7ccd-4d1f-af3e-17cbfed6d91b/",
+    match: 6, eng: "High", salary: "120–150k", remote: "Hybrid", german: "Welcomed", interview: "Med", verdict: "Apply",
     gap: "Head-level role vs her Manager titles. No formal people-leadership." },
 
   { co: "Movado Group", role: "Digital Marketing Manager", loc: "Biel", lang: "No German req seen",
     seniority: "—", status: "backlog",
     job: "https://www.glassdoor.com/job-listing/digital-marketing-manager-movado-group-inc-JV_IC3292902_KO0%2C25_KE26%2C42.htm?jl=1010196446376",
+    match: 6, eng: "Med", salary: "90–110k", remote: "Hybrid?", german: "No?", interview: "Med", verdict: "Maybe",
     gap: "Wants heavy Amazon Ads / marketplace experience." },
   { co: "ISS STOXX", role: "Digital Marketing Manager – Social (80%, 15mo cover)", loc: "Zug",
     lang: "German preferred, not required", seniority: "—", status: "backlog",
     job: "https://ch.indeed.com/viewjob?jk=1f338b9b7a641160",
-    gap: "Temporary maternity cover." },
+    match: 7, eng: "Med", salary: "85–105k", remote: "Hybrid", german: "Pref", interview: "Med", verdict: "Maybe",
+    gap: "Temporary maternity cover (80%, 15 months)." },
   { co: "Fairpicture", role: "Head of Marketing & Comms", loc: "Bern (hybrid)", lang: "English primary",
     seniority: "—", status: "backlog",
     job: "https://fairpicture.org/documents/22/Marketing__Communication_Lead__Role_Description_5.pdf",
+    match: 6, eng: "High", salary: "90–115k", remote: "Hybrid", german: "No", interview: "Med", verdict: "Maybe",
     gap: "Senior title; needs strong English copywriting." },
   { co: "Zurich Instruments", role: "Senior Growth Marketing Manager", loc: "Zürich", lang: "English",
     seniority: "—", status: "backlog",
     job: "https://jobs.lever.co/zurichinstruments/e5dd626e-d8cc-4dd2-a16c-534066996513",
+    match: 5, eng: "High", salary: "110–135k", remote: "Hybrid", german: "No", interview: "Low", verdict: "Maybe",
     gap: "Complex technical B2B demand-gen." },
   { co: "Ralph Lauren", role: "Marketing Analyst, Data Intelligence EMEA", loc: "Geneva",
     lang: "English; French bonus", seniority: "—", status: "backlog",
     job: "https://careers.ralphlauren.com/en_US/CareersCorporateFRCa/JobDetailRetail/Marketing-Analyst-Data-Intelligence-EMEA/66934",
+    match: 5, eng: "High", salary: "85–105k", remote: "Hybrid?", german: "No", interview: "Low", verdict: "Maybe",
     gap: "More analytical than her positioning. 2-yr contract." },
   { co: "InvestGlass", role: "Marketing & Content Specialist", loc: "Remote / Geneva",
     lang: "Excellent English; no German", seniority: "1–3 yrs", status: "backlog",
     job: "https://www.glassdoor.com/job-listing/marketing-and-content-specialist-investglass-sa-JV_IC3297162_KO0%2C32_KE33%2C47.htm?jl=1010163286405",
+    match: 5, eng: "High", salary: "70–90k", remote: "Remote", german: "No", interview: "Med", verdict: "Maybe",
     gap: "Junior level — below her seniority." },
 
   { co: "The North Face / VF", role: "Marketing Associate, Retail Production", loc: "Stabio",
     lang: "UNVERIFIED", seniority: "—", status: "verify",
     job: "https://vfc.wd5.myworkdayjobs.com/en-US/northface_careers/job/Marketing-Associate--Retail-Production--Maternity-Cover-1-year-_R-20260630-0011",
+    match: 0, eng: "?", salary: "80–95k", remote: "?", german: "?", interview: "?", verdict: "Verify",
     gap: "Confirm office language before tailoring." },
   { co: "Envista", role: "Global Marketing Manager", loc: "Kloten", lang: "UNVERIFIED",
     seniority: "—", status: "verify",
     job: "https://www.glassdoor.com/job-listing/marketing-manager-envista-JV_IC3298112_KO0%2C17_KE18%2C25.htm?jl=1010194569527",
+    match: 0, eng: "?", salary: "100–120k", remote: "?", german: "?", interview: "?", verdict: "Verify",
     gap: "Confirm office language before tailoring." },
 ];
 
@@ -103,9 +124,11 @@ const GROUPS = [
   ["verify", "Verify language first"],
 ];
 
+const VCLASS = { Apply: "v-apply", Maybe: "v-maybe", Skip: "v-skip", Verify: "v-verify" };
+
 const board = document.getElementById("board");
 for (const [key, title] of GROUPS) {
-  const items = APPS.filter(a => a.status === key);
+  const items = APPS.filter(a => a.status === key).sort((x, y) => (y.match || 0) - (x.match || 0));
   if (!items.length) continue;
   const h = document.createElement("h2");
   h.textContent = title + " (" + items.length + ")";
@@ -116,9 +139,16 @@ for (const [key, title] of GROUPS) {
     card.className = "card";
     card.innerHTML =
       '<div class="row"><span class="co">' + a.co + ' <span class="role">· ' + a.role + '</span></span>' +
-      '<span class="pill p-' + a.status + '">' + LABEL[a.status] + '</span></div>' +
+      '<span class="pill ' + (VCLASS[a.verdict] || "p-backlog") + '">' + (a.verdict || LABEL[a.status]) + '</span></div>' +
+      '<div class="rank">' +
+      '<span title="match score">🎯 <b>' + (a.match ? a.match + "/10" : "—") + '</b></span>' +
+      '<span title="English-only probability">🗣 Eng ' + a.eng + '</span>' +
+      '<span title="German required">🇩🇪 ' + a.german + '</span>' +
+      '<span title="salary estimate CHF/yr">💰 ' + a.salary + '</span>' +
+      '<span title="remote/hybrid">🏢 ' + a.remote + '</span>' +
+      '<span title="interview chance">🤝 ' + a.interview + '</span>' +
+      '</div>' +
       '<div class="meta"><span><b>📍</b> ' + a.loc + '</span>' +
-      '<span><b>🗣</b> ' + a.lang + '</span>' +
       '<span><b>⏳</b> ' + a.seniority + '</span>' +
       (a.job ? '<span><b>📄</b> <a href="' + a.job + '" target="_blank">job posting</a></span>' : '') +
       (url ? '<span><b>🔗</b> <a href="' + url + '" target="_blank">?ref=' + a.hash + '</a></span>' : '') +
