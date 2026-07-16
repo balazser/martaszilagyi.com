@@ -67,9 +67,25 @@
   <div class="colophon">© <span id="year"></span> Marta Szilagyi · Built as a static site · <button class="print-btn" onclick="window.print()">Save as PDF</button></div>
 </footer>
 
-<script src="content.js"></script>
 <script>
 (function () {
+  var raw = new URLSearchParams(location.search).get('ref') || '';
+  var slug = raw.replace(/[^a-z0-9]/g, '');            // alnum only: no path traversal
+  if (slug) {                                          // hide variants from search engines
+    var m = document.createElement('meta');
+    m.name = 'robots'; m.content = 'noindex,nofollow';
+    document.head.appendChild(m);
+  }
+  var src = slug ? 'jobs/' + slug + '.js' : 'content.js';
+  document.write('<script src="' + src + '"><\/script>'); // sync so CV exists before render
+}());
+</script>
+<script>
+(function () {
+  if (typeof CV === 'undefined') {          // bad/missing ref -> fall back to honest root
+    if (location.search) { location.replace(location.pathname); }
+    return;
+  }
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const c = CV;

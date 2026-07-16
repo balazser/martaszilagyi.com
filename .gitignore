@@ -9,3 +9,9 @@ Thumbs.db
 # Local verification artifacts
 cv-*.png
 .playwright-mcp/
+
+# Generated per-job PDFs and any local application tracker (never publish)
+applications/
+*.tracker.md
+# Per-job research + cover letters name the company — keep local, only the .js variant ships
+jobs/*.md

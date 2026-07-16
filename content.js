@@ -25,14 +25,13 @@ const CV = {
   tagline:   "I craft campaigns that convert.",
 
   /* ---- ABOUT ---- (the short intro paragraph) */
-  about:     "Digital marketer with 14+ years turning brand strategy into measurable growth. I've run the full funnel — PPC, paid social, SEO, email and web — for FMCG names like Tabasco, Iglo and Bahlsen, an award-winning agency, a national bank, and now a global enterprise-software company in Zurich. Equally at home in the numbers (ROAS, CPC, CPA, conversion) and the craft (content, copy, design, A/B testing). Two campaigns have won national creative awards.",
+  about:     "Digital marketer based in Zurich with 14 years across PPC, paid social, SEO, email and web. I've worked on FMCG brands like Tabasco, Iglo and Bahlsen at Maresi, run PPC at an agency and at OTP Bank, and now handle digital content and campaigns at Scaled Agile. I'm comfortable in the numbers — ROAS, CPC, CPA, conversion — and in the content that feeds them.",
 
   /* ---- HEADLINE STATS ---- (the row of big numbers under the hero) */
   // Keep to 3–4. `value` is the big number, `label` is the small caption.
   stats: [
-    { value: "14+",  label: "years in marketing" },
-    { value: "11",   label: "premium brands" },
-    { value: "2",    label: "national awards" },
+    { value: "14",   label: "years in marketing" },
+    { value: "11",   label: "brands worked on" },
     { value: "5",    label: "companies" },
   ],
 
@@ -170,6 +169,6 @@ const CV = {
   languages: [
     { name: "Hungarian", level: "Native / bilingual" },
     { name: "English",   level: "Professional" },   // TODO: adjust level if needed
-    { name: "German",    level: "Professional" },   // TODO: adjust level if needed
+    { name: "German",    level: "Basic (A2)" },     // honest baseline — bump only where defensible
   ],
 };
