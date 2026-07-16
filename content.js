@@ -55,6 +55,7 @@ const CV = {
   experience: [
     {
       company:  "Scaled Agile, Inc.",
+      url:      "https://scaledagile.com",
       role:     "Digital Marketing Assistant",
       type:     "Full-time",
       dates:    "May 2021 — Present",
@@ -70,6 +71,7 @@ const CV = {
     },
     {
       company:  "MARESI Austria GmbH",
+      url:      "https://www.maresi.at",
       role:     "Digital Marketing Manager",
       dates:    "Jan 2016 — Dec 2020",
       length:   "5 yrs",
@@ -109,6 +111,7 @@ const CV = {
     },
     {
       company:  "OTP Bank",
+      url:      "https://www.otpbank.hu",
       role:     "Marketing Assistant",
       dates:    "Oct 2012 — Mar 2015",
       length:   "2 yrs 6 mos",
@@ -123,6 +126,7 @@ const CV = {
     },
     {
       company:  "MOL Magyarország",
+      url:      "https://mol.hu",
       role:     "Intern",
       dates:    "Mar 2012 — Oct 2012",
       length:   "8 mos",

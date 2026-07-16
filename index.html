@@ -118,9 +118,12 @@
           `<div class="title">${titleHtml}</div>` +
           `<div class="detail">${esc(j.award.detail)}</div></div>`;
       }
+      const company = j.url
+        ? `<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.company)}</a>`
+        : esc(j.company);
       return `<article class="job reveal"><div class="job-head">` +
         `<div class="job-num">${num}</div><div class="job-main">` +
-        `<div class="job-role">${esc(j.role)} <span class="job-company">· ${esc(j.company)}</span></div>` +
+        `<div class="job-role">${esc(j.role)} <span class="job-company">· ${company}</span></div>` +
         `<div class="job-meta">${meta}</div>${bullets}${award}` +
         `</div></div></article>`;
     })
