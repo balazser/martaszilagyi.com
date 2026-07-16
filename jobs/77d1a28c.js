@@ -119,6 +119,6 @@ const CV = {
   languages: [
     { name: "Hungarian", level: "Native / bilingual" },
     { name: "English",   level: "Fluent" },
-    { name: "German",    level: "Basic (A2)" },
+    { name: "German",    level: "Intermediate (B1)" },
   ],
 };

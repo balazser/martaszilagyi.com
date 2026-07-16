@@ -169,6 +169,6 @@ const CV = {
   languages: [
     { name: "Hungarian", level: "Native / bilingual" },
     { name: "English",   level: "Professional" },   // TODO: adjust level if needed
-    { name: "German",    level: "Basic (A2)" },     // honest baseline — bump only where defensible
+    { name: "German",    level: "Intermediate (B1)" },
   ],
 };
