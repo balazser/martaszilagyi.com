@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll) build config.
+# Keep the private application tracker in the repo but OUT of the published site.
+exclude:
+  - _tracker.html
+  - README.md
+  - WRITING-GUIDE.md
